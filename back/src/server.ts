@@ -6,6 +6,7 @@ import { Server } from "socket.io";
 import messageRoutes from "./routes.js";
 import { connectDB } from "./config/db.js";
 import { initChatSocket } from "./sockets/chatSocekt.js";
+import { Config } from "./models/config.js";
 
 dotenv.config();
 
@@ -14,8 +15,20 @@ app.use(cors());
 app.use(express.json());
 app.use("/api", messageRoutes);
 
-app.get("/", (_req, res) => {
-  res.status(200).send("Server is healthy");
+app.get("/", async (_req, res) => {
+  const currentUrl = `https://{req.headers.host}`;
+  await Config.findOneAndUpdate(
+    {
+      key: "backend_url",
+    },
+    {
+      url: currentUrl,
+    },
+    {
+      upsert: true,
+    },
+  );
+  res.status(200).send(`Server is healthy. Saved URL: ${currentUrl}`);
 });
 
 const server = http.createServer(app);
