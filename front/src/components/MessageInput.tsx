@@ -21,20 +21,21 @@ export function MessageInput({
   return (
     <>
       {typingUser && (
-        <p className="px-6 py-1 text-xs italic text-slate-400">
+        <p className="truncate px-4 py-1 text-xs italic text-slate-400 sm:px-6">
           {typingUser} is typing...
         </p>
       )}
 
       <form
         onSubmit={onSubmit}
-        className="border-t border-slate-800 bg-slate-900 p-4"
+        className="border-t border-slate-800 bg-slate-900 p-3 sm:p-4"
       >
         <div className="mb-2 flex items-center justify-between">
           <button
             type="button"
             onClick={() => setShowPrompts((prev) => !prev)}
-            className="flex items-center gap-1.5 text-xs font-medium text-slate-400 transition hover:text-slate-200"
+            aria-expanded={showPrompts}
+            className="flex min-h-7 items-center gap-1.5 text-xs font-medium text-slate-400 transition hover:text-slate-200"
           >
             <span>✨ Quick Prompts</span>
             <svg
@@ -56,13 +57,13 @@ export function MessageInput({
         </div>
 
         {showPrompts && (
-          <div className="mb-3 flex flex-wrap gap-2">
+          <div className="-mx-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {QUICK_PROMPTS.map((chip) => (
               <button
                 key={chip}
                 type="button"
                 onClick={() => onQuickPrompt(chip)}
-                className="rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs text-slate-300 transition hover:border-indigo-500 hover:text-white"
+                className="min-h-8 shrink-0 rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs whitespace-nowrap text-slate-300 transition hover:border-indigo-500 hover:text-white"
               >
                 {chip}
               </button>
@@ -70,17 +71,21 @@ export function MessageInput({
           </div>
         )}
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <label htmlFor="chat-message-input" className="sr-only">
+            Type a message
+          </label>
           <input
+            id="chat-message-input"
             type="text"
             placeholder="Type a message... (Try @ai later!)"
             value={message}
             onChange={(e) => onChange(e.target.value)}
-            className="flex-1 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-indigo-500"
+            className="min-h-11 min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-base text-white placeholder-slate-400 outline-none transition focus:border-indigo-500 sm:px-4 sm:py-3 sm:text-sm"
           />
           <button
             type="submit"
-            className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500"
+            className="min-h-11 shrink-0 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-indigo-500 sm:px-5 sm:py-3"
           >
             Send
           </button>

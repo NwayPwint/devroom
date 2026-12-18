@@ -14,9 +14,14 @@ export function MessageList({ messages, currentUsername }: MessageListProps) {
   }, [messages]);
 
   return (
-    <div className="flex-1 space-y-3 overflow-y-auto p-6">
+    <div
+      role="log"
+      aria-live="polite"
+      aria-label="Chat messages"
+      className="flex h-full flex-1 flex-col space-y-3 overflow-y-auto px-3 py-4 sm:px-6 sm:py-6"
+    >
       {messages.length === 0 && (
-        <p className="py-12 text-center text-sm text-slate-500">
+        <p className="my-auto py-12 text-center text-xs text-slate-500 sm:text-sm">
           No messages yet. Say hello!
         </p>
       )}
@@ -28,14 +33,14 @@ export function MessageList({ messages, currentUsername }: MessageListProps) {
         return (
           <div
             key={i}
-            className={`flex flex-col ${isMe ? "items-end" : "items-start"}`}
+            className={`flex min-w-0 flex-col ${isMe ? "items-end" : "items-start"}`}
           >
-            <span className="mb-1 px-1 text-xs font-medium text-slate-400">
+            <span className="mb-1 max-w-[85%] truncate px-1 text-[11px] font-medium text-slate-400 sm:max-w-[70%] sm:text-xs">
               {isMe ? "You" : msg.sender}
             </span>
 
             <div
-              className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
+              className={`max-w-[88%] min-w-0 rounded-2xl px-3.5 py-2 text-sm leading-relaxed shadow-sm sm:max-w-[75%] sm:px-4 sm:py-2.5 ${
                 isMe
                   ? "rounded-br-sm bg-indigo-600 text-white"
                   : isBot
@@ -43,7 +48,7 @@ export function MessageList({ messages, currentUsername }: MessageListProps) {
                     : "rounded-bl-sm bg-slate-800 text-slate-100"
               }`}
             >
-              <p className="whitespace-pre-line">{msg.text}</p>
+              <p className="break-words whitespace-pre-line">{msg.text}</p>
             </div>
           </div>
         );
