@@ -1,5 +1,4 @@
 import { Schema, model } from "mongoose";
-import { timeStamp } from "node:console";
 
 const configSchema = new Schema(
   {

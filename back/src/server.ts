@@ -6,7 +6,7 @@ import { Server } from "socket.io";
 import messageRoutes from "./routes.js";
 import { connectDB } from "./config/db.js";
 import { initChatSocket } from "./sockets/chatSocekt.js";
-import { Config } from "./models/config.js";
+import { Config } from "./models/Config.js";
 
 dotenv.config();
 
