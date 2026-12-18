@@ -15,20 +15,20 @@ app.use(cors());
 app.use(express.json());
 app.use("/api", messageRoutes);
 
-app.get("/", async (_req, res) => {
-  const currentUrl = `https://{req.headers.host}`;
-  await Config.findOneAndUpdate(
-    {
-      key: "backend_url",
-    },
-    {
-      url: currentUrl,
-    },
-    {
-      upsert: true,
-    },
-  );
-  res.status(200).send(`Server is healthy. Saved URL: ${currentUrl}`);
+app.get("/", async (req, res) => {
+  const host = req.headers.host || "";
+
+  if (host && !host.includes("localhost") && !host.includes("127.0.0.1")) {
+    const currentUrl = `https://${host}`;
+    await Config.findOneAndUpdate(
+      { key: "backend_url" },
+      { url: currentUrl },
+      { upsert: true },
+    );
+    return res.status(200).send(`Server is healthy. Saved URL: ${currentUrl}`);
+  }
+
+  res.status(200).send("Server is healthy");
 });
 
 const server = http.createServer(app);
